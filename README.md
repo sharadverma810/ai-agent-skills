@@ -16,19 +16,20 @@ Each skill's README describes its compatibility, prerequisites, limitations, and
 | [Distributed Service Dependency Mapping](skills/dependency-mapping/README.md) ([all files](skills/dependency-mapping/)) | Build evidence-backed upstream/downstream service maps, assess change impact, and identify risk-based tests. |
 | [Dead Code and Technical Debt Analysis](skills/dead-code-technical-debt/README.md) ([all files](skills/dead-code-technical-debt/)) | Assess reachability and evidenced technical debt, then recommend safe, incremental remediation. |
 | [API Contract Discovery](skills/api-contract-discovery/README.md) ([all files](skills/api-contract-discovery/)) | Discover evidence-backed HTTP and messaging contracts, compare implementation with specifications and tests, and report gaps. |
+| [Pact Contract Test Planning](skills/pact-contract-test-planning/README.md) ([all files](skills/pact-contract-test-planning/)) | Plan consumer-driven Pact tests around real interactions, provider verification, and verified implementation capabilities. |
 
 ## Use a skill
 
-Copy a skill directory into a location supported by your agent. For example, to use API Contract Discovery with tools that support the shared `.agents/skills/` convention, copy:
+Copy a skill directory into a location supported by your agent. For example, to use Pact Contract Test Planning with tools that support the shared `.agents/skills/` convention, copy:
 
 ```text
-skills/api-contract-discovery/
+skills/pact-contract-test-planning/
 ```
 
 to:
 
 ```text
-.agents/skills/api-contract-discovery/
+.agents/skills/pact-contract-test-planning/
 ```
 
 Other agents may support locations such as `.github/skills/` or `.cursor/skills/`. Follow the target tool's documentation and the skill's own README. A skill is guidance, not a substitute for reviewing changes, validating results, or granting required access.
