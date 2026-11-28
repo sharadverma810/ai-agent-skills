@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:api-contract-discovery:contract-inventory:1.0",
+  "title": "API Contract Discovery Inventory",
+  "description": "Structural validation for a normalized API and messaging contract inventory. Does not verify evidence truth or completeness.",
+  "type": "object",
+  "required": [
+    "inventory_schema_version",
+    "analysis",
+    "services",
+    "schemas",
+    "contracts",
+    "evidence"
+  ],
+  "properties": {
+    "inventory_schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "analysis": {
+      "type": "object",
+      "required": ["generated_at", "status", "repositories", "scope", "limitations"],
+      "properties": {
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": ["COMPLETE_FOR_SCOPE", "PARTIAL", "BLOCKED", "NOT_APPLICABLE"]
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "revision"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "revision": { "type": ["string", "null"] },
+              "branch": { "type": ["string", "null"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "scope": {
+          "type": "object",
+          "required": ["service_ids", "included", "excluded"],
+          "properties": {
+            "service_ids": { "type": "array", "items": { "type": "string" } },
+            "included": { "type": "array", "items": { "type": "string" } },
+            "excluded": { "type": "array", "items": { "type": "string" } },
+            "environments": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tools_used": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["service_id", "repository", "role"],
+        "properties": {
+          "service_id": { "type": "string", "minLength": 1 },
+          "display_name": { "type": ["string", "null"] },
+          "repository": { "type": "string", "minLength": 1 },
+          "service_path": { "type": ["string", "null"] },
+          "language": { "type": ["string", "null"] },
+          "framework": { "type": ["string", "null"] },
+          "role": { "type": "array", "items": { "type": "string" } },
+          "evidence_ids": { "$ref": "#/$defs/evidenceIds" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["schema_id", "name", "format", "resolution_status"],
+        "properties": {
+          "schema_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "format": { "type": "string", "minLength": 1 },
+          "version": { "type": ["string", "null"] },
+          "source": { "type": ["object", "null"] },
+          "resolution_status": {
+            "enum": ["located", "partial", "unresolved", "not-applicable"]
+          },
+          "evidence_ids": { "$ref": "#/$defs/evidenceIds" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contract_id", "kind", "direction", "service_id", "status", "evidence_ids"],
+        "properties": {
+          "contract_id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": [
+              "rest-operation",
+              "webhook-operation",
+              "http-client-expectation",
+              "message-operation"
+            ]
+          },
+          "direction": {
+            "enum": ["inbound", "outbound", "publish", "consume"]
+          },
+          "service_id": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/$defs/status" },
+          "evidence_ids": { "$ref": "#/$defs/evidenceIds" },
+          "unknowns": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "type", "location", "supports"],
+        "properties": {
+          "evidence_id": { "type": "string", "minLength": 1 },
+          "type": {
+            "enum": [
+              "implementation",
+              "specification",
+              "test",
+              "configuration",
+              "deployment",
+              "runtime",
+              "owner-confirmation"
+            ]
+          },
+          "repository": { "type": ["string", "null"] },
+          "revision": { "type": ["string", "null"] },
+          "location": { "type": ["object", "null"] },
+          "supports": { "type": "string", "minLength": 1 },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "evidenceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "implementation_status": {
+          "enum": ["located", "partial", "conditional", "not-located", "unknown"]
+        },
+        "specification_status": {
+          "enum": ["aligned", "partial", "missing", "stale-or-conflicting", "not-assessed"]
+        },
+        "test_status": {
+          "enum": ["covered", "partially-covered", "not-found", "not-assessed"]
+        },
+        "runtime_status": {
+          "enum": [
+            "observed",
+            "not-observed-in-window",
+            "unavailable",
+            "not-authorized",
+            "not-assessed"
+          ]
+        },
+        "evidence_confidence": {
+          "enum": ["high", "medium", "low", "unknown"]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
