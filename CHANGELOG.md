@@ -6,6 +6,7 @@ Notable user-facing changes to this repository are recorded here. Entries under 
 
 ### Added
 
+- Evidence-led dead-code and technical-debt analysis, with reachability classifications and a safe remediation roadmap.
 - Evidence-backed dependency mapping for Web APIs and microservices, including contract/change-impact analysis and risk-based test planning.
 - Compatibility and requirements guidance for the Application Insights brownfield upgrade skill.
 - Standards-aligned skill metadata and local Markdown reference validation, with unit tests and CI coverage.
