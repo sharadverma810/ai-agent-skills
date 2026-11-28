@@ -1,0 +1,31 @@
+name: Skill proposal
+description: Propose a new skill for the collection.
+title: "[Skill proposal]: "
+labels: ["skill proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a focused, broadly useful skill. Do not include credentials or private data.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      description: Use a short lowercase, hyphen-separated name.
+      placeholder: example-skill
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: User need and intended outcome
+      description: What task does this skill help with, and who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, risks, and evidence
+      description: Note assumptions, safety boundaries, and useful authoritative references.
+    validations:
+      required: true

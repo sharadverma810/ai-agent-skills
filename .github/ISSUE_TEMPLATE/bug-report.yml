@@ -1,0 +1,32 @@
+name: Skill issue
+description: Report a problem or unclear guidance in a skill.
+title: "[Skill issue]: "
+labels: ["skill issue"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Describe the unexpected behavior or unclear instruction.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Include tool/version details and safe-to-share reproduction steps. Remove secrets and personal data.
+    validations:
+      required: false

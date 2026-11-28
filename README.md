@@ -1,0 +1,44 @@
+# AI Agent Skills
+
+[![Validate skills](https://github.com/sharadverma810/ai-agent-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/sharadverma810/ai-agent-skills/actions/workflows/validate-skills.yml)
+
+A growing, community-driven collection of practical skills that help AI agents complete focused tasks with clear workflows, reliable guidance, and useful references.
+
+Skills are self-contained directories that follow the [Agent Skills](https://agentskills.io/) format. They can be used with compatible agents and coding tools; check each skill's README for its scope and setup notes.
+
+## Available skills
+
+| Skill | What it helps with |
+| --- | --- |
+| [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
+
+## Use a skill
+
+Copy the skill directory into a supported location in your project. For example, to use the Application Insights skill with tools that support the shared `.agents/skills/` convention, copy:
+
+```text
+skills/application-insights-brownfield-upgrade/
+```
+
+to:
+
+```text
+.agents/skills/application-insights-brownfield-upgrade/
+```
+
+Other agents may support locations such as `.github/skills/` or `.cursor/skills/`. Follow the target tool's documentation and the skill's own README. A skill is guidance, not a substitute for reviewing changes, validating results, or granting required access.
+
+## Contributing
+
+Contributions of new skills, improvements, and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Please keep each skill focused, portable, evidence-based, and explicit about its scope and safety boundaries.
+
+## Project standards
+
+- Each skill lives in its own directory under `skills/` and includes a `SKILL.md` with `name` and `description` metadata.
+- Keep supporting material local to the skill, such as a `README.md` and a `references/` directory.
+- Do not include secrets, private data, or instructions that claim authority over the user or the agent's governing policies.
+- Changes are validated automatically in GitHub Actions and can be checked locally with `python tools/validate_skills.py`.
+
+## License
+
+This repository is released under the [MIT License](LICENSE). Individual skills may include additional attribution or third-party terms; review those notices before reuse.
