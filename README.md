@@ -6,11 +6,13 @@ A growing, community-driven collection of practical skills that help AI agents c
 
 Skills are self-contained directories that follow the [Agent Skills](https://agentskills.io/) format. They can be used with compatible agents and coding tools; check each skill's README for its scope and setup notes.
 
+Each skill's README describes its compatibility, prerequisites, limitations, and supported installation options. Agent product surfaces can differ, so use the current official instructions for the specific host you plan to use.
+
 ## Available skills
 
 | Skill | What it helps with |
 | --- | --- |
-| [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
+| [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/README.md) ([all files](skills/application-insights-brownfield-upgrade/)) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
 
 ## Use a skill
 
@@ -32,12 +34,17 @@ Other agents may support locations such as `.github/skills/` or `.cursor/skills/
 
 Contributions of new skills, improvements, and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Please keep each skill focused, portable, evidence-based, and explicit about its scope and safety boundaries.
 
+## Changelog and releases
+
+See the [changelog](CHANGELOG.md) for user-visible changes and [release guidance](docs/RELEASING.md) for the repository-wide versioning policy.
+
 ## Project standards
 
 - Each skill lives in its own directory under `skills/` and includes a `SKILL.md` with `name` and `description` metadata.
 - Keep supporting material local to the skill, such as a `README.md` and a `references/` directory.
+- Skills document compatibility and prerequisites in their README; support claims must be grounded in current official guidance.
 - Do not include secrets, private data, or instructions that claim authority over the user or the agent's governing policies.
-- Changes are validated automatically in GitHub Actions and can be checked locally with `python tools/validate_skills.py`.
+- Changes are validated automatically in GitHub Actions. To run the same checks locally, install `requirements-dev.txt`, then run `python tools/validate_skills.py` and `python -m unittest discover -s tests -v`.
 
 ## License
 
