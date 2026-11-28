@@ -15,19 +15,20 @@ Each skill's README describes its compatibility, prerequisites, limitations, and
 | [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/README.md) ([all files](skills/application-insights-brownfield-upgrade/)) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
 | [Distributed Service Dependency Mapping](skills/dependency-mapping/README.md) ([all files](skills/dependency-mapping/)) | Build evidence-backed upstream/downstream service maps, assess change impact, and identify risk-based tests. |
 | [Dead Code and Technical Debt Analysis](skills/dead-code-technical-debt/README.md) ([all files](skills/dead-code-technical-debt/)) | Assess reachability and evidenced technical debt, then recommend safe, incremental remediation. |
+| [API Contract Discovery](skills/api-contract-discovery/README.md) ([all files](skills/api-contract-discovery/)) | Discover evidence-backed HTTP and messaging contracts, compare implementation with specifications and tests, and report gaps. |
 
 ## Use a skill
 
-Copy the skill directory into a supported location in your project. For example, to use Dependency Mapping with tools that support the shared `.agents/skills/` convention, copy:
+Copy a skill directory into a location supported by your agent. For example, to use API Contract Discovery with tools that support the shared `.agents/skills/` convention, copy:
 
 ```text
-skills/dependency-mapping/
+skills/api-contract-discovery/
 ```
 
 to:
 
 ```text
-.agents/skills/dependency-mapping/
+.agents/skills/api-contract-discovery/
 ```
 
 Other agents may support locations such as `.github/skills/` or `.cursor/skills/`. Follow the target tool's documentation and the skill's own README. A skill is guidance, not a substitute for reviewing changes, validating results, or granting required access.
