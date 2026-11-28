@@ -13,19 +13,20 @@ Each skill's README describes its compatibility, prerequisites, limitations, and
 | Skill | What it helps with |
 | --- | --- |
 | [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/README.md) ([all files](skills/application-insights-brownfield-upgrade/)) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
+| [Distributed Service Dependency Mapping](skills/dependency-mapping/README.md) ([all files](skills/dependency-mapping/)) | Build evidence-backed upstream/downstream service maps, assess change impact, and identify risk-based tests. |
 
 ## Use a skill
 
-Copy the skill directory into a supported location in your project. For example, to use the Application Insights skill with tools that support the shared `.agents/skills/` convention, copy:
+Copy the skill directory into a supported location in your project. For example, to use Dependency Mapping with tools that support the shared `.agents/skills/` convention, copy:
 
 ```text
-skills/application-insights-brownfield-upgrade/
+skills/dependency-mapping/
 ```
 
 to:
 
 ```text
-.agents/skills/application-insights-brownfield-upgrade/
+.agents/skills/dependency-mapping/
 ```
 
 Other agents may support locations such as `.github/skills/` or `.cursor/skills/`. Follow the target tool's documentation and the skill's own README. A skill is guidance, not a substitute for reviewing changes, validating results, or granting required access.
