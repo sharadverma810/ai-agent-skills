@@ -6,6 +6,7 @@ Notable user-facing changes to this repository are recorded here. Entries under 
 
 ### Added
 
+- Evidence-based planning for consumer-driven Pact HTTP and asynchronous message contract tests, including role mapping, implementation capability checks, and optional Broker/CI workflows.
 - Evidence-backed HTTP and asynchronous messaging contract discovery, with structured inventory guidance, schema validation, and explicit evidence/unknown classifications.
 - Evidence-led dead-code and technical-debt analysis, with reachability classifications and a safe remediation roadmap.
 - Evidence-backed dependency mapping for Web APIs and microservices, including contract/change-impact analysis and risk-based test planning.
