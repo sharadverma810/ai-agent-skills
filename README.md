@@ -14,6 +14,7 @@ Each skill's README describes its compatibility, prerequisites, limitations, and
 | --- | --- |
 | [Application Insights Brownfield Upgrade](skills/application-insights-brownfield-upgrade/README.md) ([all files](skills/application-insights-brownfield-upgrade/)) | Assess and safely migrate existing .NET applications from Application Insights SDK 2.x to the compatible 3.x SDK path. |
 | [Distributed Service Dependency Mapping](skills/dependency-mapping/README.md) ([all files](skills/dependency-mapping/)) | Build evidence-backed upstream/downstream service maps, assess change impact, and identify risk-based tests. |
+| [Dead Code and Technical Debt Analysis](skills/dead-code-technical-debt/README.md) ([all files](skills/dead-code-technical-debt/)) | Assess reachability and evidenced technical debt, then recommend safe, incremental remediation. |
 
 ## Use a skill
 
